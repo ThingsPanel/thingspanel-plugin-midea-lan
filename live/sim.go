@@ -1,5 +1,5 @@
 // Copyright (C) 2026 ThingsPanel contributors
-// SPDX-License-Identifier: GPL-3.0-only
+// SPDX-License-Identifier: Apache-2.0
 // Standalone local V2 simulator, no account or device secrets required.
 package main
 
@@ -17,13 +17,17 @@ func main() {
 	if port == "" {
 		port = "6444"
 	}
-	listener, err := net.Listen("tcp", net.JoinHostPort("0.0.0.0", port))
+	host := os.Getenv("MIDEA_SIM_HOST")
+	if host == "" {
+		host = "0.0.0.0"
+	}
+	listener, err := net.Listen("tcp", net.JoinHostPort(host, port))
 	if err != nil {
 		fmt.Fprintln(os.Stderr, err)
 		os.Exit(1)
 	}
 	defer listener.Close()
-	fmt.Printf("sim-midea-lan V2 AC listening on 0.0.0.0:%s, device_id=123456789\n", port)
+	fmt.Printf("sim-midea-lan V2 AC listening on %s, device_id=123456789\n", listener.Addr())
 	for {
 		c, err := listener.Accept()
 		if err != nil {

@@ -1,59 +1,17 @@
-ThingsPanel 美的局域网空调只读插件
-SPDX-License-Identifier: GPL-3.0-only
-
-Copyright (C) 2026 Feiyu
+ThingsPanel Midea LAN connector
 Copyright (C) 2026 ThingsPanel contributors
+SPDX-License-Identifier: Apache-2.0
 
-来源：Feiyudevs/MiHomeHub
-https://github.com/Feiyudevs/MiHomeHub
-提交：a73bd5937b8a4578ea0eda41739b5fb4fdfba292
-协议来源文件：Services/ThirdParty/Midea/MideaClient.cs、MideaPacket.cs、
-MideaCrypto.cs、MideaFrame.cs、MideaAcCommand.cs。
-公开测试样本来源：tests/MiHomeHub.Tests/MideaProtocolTests.cs。
+The current ThingsPanel code is licensed under the Apache License, Version 2.0.
+Dependencies retain their respective terms. No vendor endorsement is implied.
 
-修改声明（2026-12-27）：移植为 Go 标准库实现；仅保留 0xAC 空调状态查询；
-新增 ThingsPanel Schema/Discover/Collect、目标设备配置、完整性及身份校验、
-超时/取消处理、只读 TCP 模拟器、正反例测试和中文文档。
-未移植控制命令、云端登录、凭据获取或其他设备类型。
-上游协议注释注明常量及公开测试样本源于 msmart-ng（MIT）；本移植按
-MiHomeHub 的 GPL-3.0-only 发布。未引入设备专属秘密。
+Earlier versions and distributed binaries retain their original licenses.
+Full historical attribution and modification record:
+https://github.com/ThingsPanel/thingspanel-plugin-midea-lan/blob/ac3df7a6328ed684a92e99b55013e0c4b05edfc5/NOTICE
 
-GPL 完整文本见 LICENSE。分发二进制须同时提供对应完整源码或符合 GPL
-的有效源码获取方式。本插件没有额外许可证限制。
-以下完整保留上游 NOTICE；其中米家模块说明只描述上游项目，本插件
-未包含那些模块。
+See MODIFICATIONS.md for the current implementation and verification scope.
 
----------------- 上游原始 NOTICE ----------------
-
-MiHomeHub
-Copyright (C) 2026 Feiyu
-
-本程序是自由软件：你可以依据自由软件基金会发布的 GNU 通用公共许可证
-第 3 版（GPL-3.0-only）的条款重新分发和/或修改它。完整许可文本见仓库根目录
-的 LICENSE 文件。
-
-第三方代码来源与版权
---------------------
-
-1. Services/MijiaCrypto.cs（米家云端请求 nonce / signed_nonce / RC4 / 签名）
-   与 Services/MijiaAuth.cs（扫码登录、passToken 续期 serviceToken 流程）
-   移植自 mijia-api 项目（Do1e/mijia-api 及其致谢的上游 janzlan/mijia-api、
-   米家 APP 抓包与加解密笔记、hass-xiaomi-miot）。
-
-   mijia-api 以 GNU GPL v3 发布，其版权归各自原作者所有。上述移植部分同样
-   依 GPL-3.0 提供；原作者的版权声明与许可条款一并保留。
-
-   上游仓库：
-   - https://github.com/Do1e/mijia-api
-   - https://gitee.com/janzlan/mijia-api
-
-2. 其余 NuGet 依赖及其许可证见 THIRD-PARTY-NOTICES.md。
-
-二进制分发说明
---------------
-
-依据 GPL-3.0 第 6 节：分发本项目的可执行文件（含单文件 exe 与安装包）时，
-必须同时提供该版本对应的完整源代码，或提供有效的书面报价。发布 Release
-时请把对应 commit 的完整源码归档一并附上。
-
-本项目不附加任何超出 GPL-3.0 的限制条款。
+Interoperability reference: msmart-ng 2026.11.1 (MIT).
+The public V2 protocol constant and synthetic V2/V3 test packets were
+obtained via its Python interfaces. Its code is not bundled in this plugin.
+See LICENSE-msmart-ng.md for the original copyright and license text.
