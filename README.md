@@ -1,4 +1,6 @@
-# ThingsPanel 美的局域网空调只读插件
+# ThingsPanel 美的局域网空调插件
+
+[在 ThingsPanel 资源中心查看美的局域网空调的接入说明](https://r.thingspanel.cn/marketplace/plugins/device/midea-lan)
 
 首版支持美的局域网 **0xAC 普通空调基础状态**，包含 V2（5A5A）及提供合法设备 token/key 的 V3（8370）握手与状态读取。沿用 ThingsPanel Go 运行时、接入点表单、设备绑定与 MQTT 遥测路径；无开关、调温、写入、登录或凭据提取功能。
 
@@ -57,13 +59,13 @@ GOMAXPROCS=2 go test ./...
 GOMAXPROCS=2 go build -o work/midea-lan .
 ```
 
-使用既有运行时环境变量：`CONNECTOR_SERVICE_IDENTIFIER=midea-lan`、`CONNECTOR_INSTANCE_ID`、`TP_PLUGIN_RUNTIME_TOKEN`、`THINGSPANEL_BACKEND_URL`、`TP_MQTT_BROKER`。具体注册字段见 `device-connector.yaml` 和目录中既有清单示例。清单示例的零值镜像摘要是发布前占位符，由总控构建镜像后替换。本任务不发布镜像、不注册平台、不连接生产 MQTT。
+使用既有运行时环境变量：`CONNECTOR_SERVICE_IDENTIFIER=midea-lan`、`CONNECTOR_INSTANCE_ID`、`TP_PLUGIN_RUNTIME_TOKEN`、`THINGSPANEL_BACKEND_URL`、`TP_MQTT_BROKER`。具体注册字段见 `device-connector.yaml` 和目录中既有清单示例。清单示例中的全零摘要仅作占位，安装时请使用资源中心提供的版本。模拟采集不代表已完成真机和平台联调。
 
 插件没有云服务请求或云端端点覆盖选项，也不修改生产 HTTPS 证书校验。局域网 TCP 是设备原生协议。
 
 ## 本地模拟验收
 
-模拟器仅使用 Go 标准库与本仓库协议包，无 Python 包或其他环境依赖。默认监听 `0.0.0.0:6444`；在总控测试网络中将其主机名/网络别名设为 **`sim-midea-lan`**，配置使用 `live/case.json`。默认 V2 模拟器无认证凭据，只接受只读查询，返回明确的模拟数据并主动分片；不连接任何美的云服务。
+模拟器仅使用 Go 标准库与本仓库协议包，无 Python 包或其他环境依赖。默认监听 `0.0.0.0:6444`；在隔离测试网络中将其主机名/网络别名设为 **`sim-midea-lan`**，配置使用 `live/case.json`。默认 V2 模拟器无认证凭据，只接受只读查询，返回明确的模拟数据并主动分片；不连接任何美的云服务。
 
 ```sh
 # 终端一
