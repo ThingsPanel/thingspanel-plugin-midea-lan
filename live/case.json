@@ -1,0 +1,21 @@
+{
+  "config": {
+    "source_id": "lab-midea-lan-ac",
+    "host": "sim-midea-lan",
+    "port": 6444,
+    "device_id": "123456789",
+    "version": 2,
+    "timeout_ms": 1000
+  },
+  "remote_id": "123456789",
+  "expected": {
+    "power": 1,
+    "mode": 2,
+    "target_temperature": 24,
+    "fan_speed": 60,
+    "indoor_temperature": 25.5,
+    "outdoor_temperature": 32.5,
+    "error_code": 0
+  },
+  "boundary": "本目录标准库 Go TCP 模拟器，监听 0.0.0.0:6444，主机名 sim-midea-lan；仅模拟 V2 空调 0xAC 只读查询和分片响应，无账号凭据。V3 握手、合法凭据、错误凭据由随机内存凭据的 Go 正反例测试覆盖。本用例不证明真机、生产平台、MQTT 上报或硬件兼容性。"
+}
